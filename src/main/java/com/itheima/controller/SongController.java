@@ -200,4 +200,14 @@ public class SongController {
 
         return Result.success(songs);
     }
+
+    /**
+     * 获取MV相关推荐接口
+     * 请求路径示例: GET /api/song/mv/recommend?sid=1
+     */
+    @GetMapping("/mv/recommend")
+    public Result getMvRecommend(@RequestParam Integer sid) {
+        List<Song> recommendations = songService.getRelatedMvList(sid);
+        return Result.success(recommendations);
+    }
 }

@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -87,5 +88,18 @@ public class SongServiceImpl implements SongService {
     @Override
     public SongDetailDTO getSongDetail(Integer sid) {
         return songMapper.getSongDetailBySid(sid);
+    }
+
+    @Override
+    public List<Song> getRelatedMvList(Integer sid) {
+        // 1. 先查询当前歌曲信息，获取其歌手 ID (aid)
+        Song currentSong = songMapper.getSongBaseInfo(sid);
+
+        if (currentSong == null) {
+            return new ArrayList<>();
+        }
+
+        // 2. 执行推荐查询
+        return songMapper.getMvRecommendations(sid, currentSong.getAid());
     }
 }

@@ -20,6 +20,6 @@ public class Song {
     private Integer playCount;  // 播放量
     private LocalDateTime createTime; // 创建时间
 
-    private String singerName;  // 歌手名
-    private String albumTitle;  // 专辑名
+    private String singerName;  // 歌手名(数据库中没有该字段)
+    private String albumTitle;  // 专辑名(数据库中没有该字段)
 }

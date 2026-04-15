@@ -119,4 +119,23 @@ SongDetailDTO getSongDetailBySid(Integer sid);
             "ORDER BY s.create_time DESC " +
             "LIMIT 10")
     List<Song> findLatestSongsBySubscribedArtists(Integer uid);
+
+    /**
+     * 根据当前歌曲sid，推荐其他有MV的歌曲
+     * 逻辑：同歌手优先，其余按播放量降序，限制5条
+     */
+    @Select("SELECT s.sid, s.title, s.cover, s.aid, a.name as singerName " +
+            "FROM song s " +
+            "LEFT JOIN artist a ON s.aid = a.aid " +
+            "WHERE s.mv_url IS NOT NULL AND s.mv_url != '' " +
+            "AND s.sid != #{currentSid} " +
+            "ORDER BY (CASE WHEN s.aid = #{aid} THEN 0 ELSE 1 END), s.play_count DESC " +
+            "LIMIT 5")
+    List<Song> getMvRecommendations(@Param("currentSid") Integer currentSid, @Param("aid") Integer aid);
+
+    /**
+     * 获取歌曲基本信息（主要为了拿到 aid）
+     */
+    @Select("SELECT sid, aid FROM song WHERE sid = #{sid}")
+    Song getSongBaseInfo(Integer sid);
 }

@@ -22,6 +22,14 @@ public interface SongService {
 
     List<Song> getLatestSongsBySubscribedArtists(Integer uid);
 
-//    Song getSongDetail(Integer sid);
-SongDetailDTO getSongDetail(Integer sid);
+    //    Song getSongDetail(Integer sid);
+    SongDetailDTO getSongDetail(Integer sid);
+
+    /**
+     * 获取相关MV推荐
+     * @param sid 当前播放的歌曲ID
+     * @return 推荐歌曲列表
+     */
+    List<Song> getRelatedMvList(Integer sid);
+
 }
