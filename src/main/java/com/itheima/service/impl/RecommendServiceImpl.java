@@ -43,7 +43,7 @@ public class RecommendServiceImpl implements RecommendService {
      */
     @Override
     @Transactional
-    @Scheduled(cron = "0 0 2 * * ?")
+    @Scheduled(cron = "0 0 * * * ?")
     public void refreshAllRecommendations() {
         log.info("开始执行推荐算法定时任务...");
 
