@@ -24,10 +24,10 @@ public class RecommendController {
         return Result.success(songs);
     }
 
-    // 供管理员手动触发计算的接口
-    @PostMapping("/refresh")
-    public Result triggerRefresh() {
-        recommendService.refreshAllRecommendations();
-        return Result.success("计算任务已启动");
-    }
+//     供管理员手动触发计算的接口
+//    @PostMapping("/refresh")
+//    public Result triggerRefresh() {
+//        recommendService.refreshAllRecommendations();
+//        return Result.success("计算任务已启动");
+//    }
 }
